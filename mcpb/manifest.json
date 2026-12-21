@@ -1,0 +1,28 @@
+{
+  "manifest_version": "0.2",
+  "name": "giong_minh",
+  "display_name": "Giọng Mình",
+  "version": "1.1.0",
+  "description": "Đọc văn bản tiếng Việt bằng giọng của bạn. Hỗ trợ mẫu giọng 3–30 giây và xuất MP3 hoặc WAV trên Windows.",
+  "long_description": "Kết nối Claude với Giọng Mình đã cài trên máy Windows. Chọn một giọng đã lưu hoặc thêm bản thu của bạn từ tệp trên máy. Nên dùng 20–30 giây tiếng nói rõ, không lẫn nhạc. Giọng Mình tự mở khi cần và trả về đường dẫn tệp âm thanh. Tiện ích dùng chung giọng mẫu và lịch sử với bản Windows.",
+  "author": { "name": "COM Design" },
+  "icon": "icon.png",
+  "server": {
+    "type": "python",
+    "entry_point": "server/launcher.py",
+    "mcp_config": {
+      "command": "${HOME}\\Desktop\\App tạo voice từ giọng của tôi\\.venv\\Scripts\\python.exe",
+      "args": ["-I", "-X", "utf8", "-B", "${__dirname}\\server\\launcher.py"]
+    }
+  },
+  "compatibility": { "platforms": ["win32"] },
+  "tools": [
+    { "name": "list_voices", "description": "Xem danh sách giọng mẫu, thời lượng và giọng đang chọn." },
+    { "name": "upload_voice", "description": "Thêm giọng từ tệp trên máy. Chọn 3–30 giây, mặc định tối đa 30 giây." },
+    { "name": "select_voice", "description": "Chọn giọng mặc định bằng tên hoặc mã." },
+    { "name": "create_narration", "description": "Đọc tối đa 5.000 ký tự tiếng Việt và xuất MP3 hoặc WAV." },
+    { "name": "get_narration", "description": "Kiểm tra tiến độ và lấy đường dẫn tệp âm thanh đã tạo." },
+    { "name": "list_narrations", "description": "Xem danh sách bản đọc gần đây trên máy." },
+    { "name": "cancel_narration", "description": "Dừng bản đọc đang tạo." }
+  ]
+}

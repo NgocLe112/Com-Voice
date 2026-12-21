@@ -1,0 +1,24 @@
+VieNeu-TTS
+Copyright 2025-2026 Pham Nguyen Ngoc Bao
+
+This product includes software and models developed by
+Pham Nguyen Ngoc Bao (https://github.com/pnnbao97/VieNeu-TTS).
+
+Giọng Mình Web uses an independent JavaScript inference implementation of
+VieNeu-TTS v3 Nano. The vocabulary, model parameters and constants come from
+https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Nano
+The Vietnamese pronunciation table was generated with sea-g2p 0.11.0.
+See Apache-2.0.txt and sea-g2p.txt.
+
+ONNX Runtime Web 1.24.3 by Microsoft is used under the MIT License.
+https://github.com/microsoft/onnxruntime/tree/v1.24.3
+See onnxruntime.txt and ThirdPartyNotices.txt.
+
+MP3 export uses the unmodified @breezystack/lamejs 1.2.7 library by Alex
+Zhukov and contributors, based on LAME. This module is loaded separately.
+Source and licensing details (LGPL 3.0)
+https://github.com/shijinyu/lamejs
+https://lame.sourceforge.net/
+https://www.gnu.org/licenses/lgpl-3.0.html
+
+Be Vietnam Pro is bundled under the SIL Open Font License. See ../fonts/LICENSE.

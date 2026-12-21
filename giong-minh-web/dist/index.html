@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9fc">
+  <title>Giọng Mình · Tạo giọng đọc trên web</title>
+  <meta name="description" content="Thu âm hoặc chọn một tệp giọng nói. Tạo và tải bản đọc tiếng Việt ngay trên thiết bị của bạn.">
+  <link rel="icon" href="./logo.svg">
+  <link rel="stylesheet" href="./fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+
+<body>
+  <main>
+    <header class="row">
+      <h1><img src="./logo.svg" alt="" width="37" height="37">Giọng Mình<small>Web</small></h1>
+      <button id="historyButton" class="quiet" hidden><i data-i="history"></i>Bản đã tạo</button>
+    </header>
+    <div class="studio">
+      <section id="reference" aria-label="Giọng mẫu">
+        <div id="newVoice">
+          <div class="intro">
+            <h2>Thêm giọng của bạn</h2>
+            <p>Chọn tệp hoặc thu <b>20–30 giây</b> giọng nói rõ, chỉ có bạn nói.</p>
+            <div class="voiceActions">
+              <button id="upload" class="btn tinted"><i data-i="upload"></i>Tải giọng lên</button>
+              <button id="record" class="btn"><i data-i="mic"></i>Thu âm</button>
+            </div>
+          </div>
+          <img class="micArt" src="./mic.svg" alt="">
+        </div>
+        <input id="audioFile" type="file" accept="audio/*,.m4a,.webm,.wav,.mp3,.ogg,.flac" hidden>
+        <div id="savedVoice" hidden>
+          <div class="row">
+            <h2 id="savedName"></h2>
+            <button class="quiet" id="changeVoice" aria-expanded="false" aria-controls="manageVoice">Đổi mẫu<i data-i="down"></i></button>
+          </div>
+          <div class="samplePlayer">
+            <button class="miniPlay" id="samplePlay" aria-label="Nghe giọng mẫu"><i data-i="play"></i></button>
+            <canvas id="sampleWave" aria-hidden="true"></canvas>
+            <span id="sampleLength"></span>
+          </div>
+          <p id="shortNote" hidden>Để có thêm dữ liệu giọng, chọn <b>Đổi mẫu</b> và thêm bản thu 20–30 giây.</p>
+          <div id="manageVoice" hidden>
+            <label class="select" id="choiceWrap"><select id="voiceChoice" aria-label="Chọn giọng đã lưu"></select><i data-i="down"></i></label>
+            <div class="voiceActions">
+              <button class="btn" id="uploadMore"><i data-i="upload"></i>Tải giọng lên</button>
+              <button class="btn" id="recordMore"><i data-i="mic"></i>Thu âm</button>
+              <button class="iconButton danger" aria-label="Xóa giọng mẫu" id="deleteVoice" title="Xóa giọng mẫu"><i data-i="trash"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="editor" aria-label="Văn bản">
+        <div class="row">
+          <label for="text">Văn bản cần đọc</label>
+          <span id="count">0 / 2.000</span>
+        </div>
+        <textarea id="text" spellcheck="false" aria-describedby="count" placeholder="Nhập hoặc dán văn bản vào đây…"></textarea>
+        <button id="create" class="btn primary" title="Ctrl + Enter" disabled><i data-i="wave"></i>Tạo giọng đọc</button>
+        <p id="firstUse">Lần tạo đầu tiên cần tải khoảng 377 MB mô hình. Nên dùng Wi-Fi.</p>
+        <p id="problem" role="alert" hidden></p>
+      </section>
+      <section id="player" aria-label="Bản đọc" hidden>
+        <div id="processing" hidden>
+          <div class="row"><strong id="phase" role="status"></strong><button id="stop" class="quiet danger"><i data-i="stop"></i>Dừng</button></div>
+          <progress id="progress"></progress>
+        </div>
+        <div id="output" hidden>
+          <div class="row resultTitle">
+            <h2>Bản đọc</h2>
+            <span id="resultName"></span>
+          </div>
+          <div class="resultBar">
+            <div class="player" id="playback">
+              <button id="play" class="play" aria-label="Phát bản đọc"><i data-i="play"></i></button>
+              <span id="elapsed">00:00</span>
+              <div class="track"><canvas id="track" aria-hidden="true"></canvas>
+                <input type="range" min="0" max="1000" step="1" value="0" id="seek" aria-label="Vị trí phát">
+              </div>
+              <span id="duration">00:00</span>
+            </div>
+            <div class="downloads">
+              <label class="select"><select id="format" aria-label="Định dạng"><option value="mp3">MP3</option><option value="wav">WAV</option></select><i data-i="down"></i></label>
+              <button class="btn tinted" id="download"><i data-i="download"></i>Tải xuống</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <audio id="audio" preload="none"></audio>
+      <audio id="sampleAudio" preload="none"></audio>
+    </div>
+    <p id="privacy"><i data-i="lock"></i><span>Giọng và văn bản được xử lý ngay trong trình duyệt.</span></p>
+    <p id="localNotice" role="status" hidden></p>
+    <details id="info">
+      <summary>Lưu trữ trên thiết bị</summary>
+      <p>Mỗi trình duyệt có giọng mẫu và bản đọc riêng. Dữ liệu này không đồng bộ với ứng dụng Windows. Hãy tải các bản muốn giữ trước khi xóa dữ liệu trang.</p>
+      <p>Trình duyệt tải mô hình từ Hugging Face, giữ lại để dùng tiếp nếu còn dung lượng. Bạn có thể xóa mô hình để lấy lại dung lượng. Các giọng mẫu và bản đọc vẫn được giữ.</p>
+      <button class="btn" id="clearModel">Xóa mô hình đã tải</button>
+      <p><a href="./licenses/NOTICE.txt" target="_blank" rel="noopener">VieNeu Nano và các thư viện</a></p>
+    </details>
+  </main>
+
+  <dialog id="history" aria-labelledby="historyTitle">
+    <div class="row"><h2 id="historyTitle">Bản đã tạo</h2><button class="iconButton close" aria-label="Đóng"><i data-i="x"></i></button></div>
+    <div id="entries"></div>
+  </dialog>
+  <dialog id="capture" aria-labelledby="captureTitle">
+    <div class="row"><h2 id="captureTitle">Thu giọng mẫu</h2><button class="iconButton close" aria-label="Đóng"><i data-i="x"></i></button></div>
+    <div id="recordPane">
+      <p>Nói tự nhiên trong 20–30 giây ở nơi yên tĩnh. Bạn có thể dừng sớm. Micro tự tắt sau 30 giây.</p>
+      <blockquote>“Xin chào, hôm nay mình muốn kể cho bạn nghe về một buổi sáng ở nhà. Khi mở cửa sổ, mình thấy nắng đã trải dài trên sân. Ngoài phố, mọi người bắt đầu đi làm. Mình pha một tách cà phê, ngồi xuống và nghĩ xem hôm nay nên làm gì trước. Còn bạn, bạn thường bắt đầu ngày mới như thế nào?”</blockquote>
+      <div class="meter"><canvas id="meter"></canvas><span id="recordTime">0,0 / 30 giây</span></div>
+    </div>
+    <div id="reviewPane" hidden>
+      <p id="reviewHelp">Nghe lại trước khi lưu. Hãy chọn đoạn chỉ có giọng của bạn.</p>
+      <div id="trim" hidden>
+        <div class="row"><label for="start">Bắt đầu</label><span id="startValue"></span></div>
+        <input type="range" min="0" value="0" step="0.05" id="start">
+        <div class="row"><label for="length">Độ dài mẫu</label><span id="lengthValue"></span></div>
+        <input type="range" min="3" max="30" step="0.05" value="30" id="length">
+      </div>
+      <audio controls id="review" preload="metadata"></audio>
+      <details id="more">
+        <summary>Đặt tên cho giọng <span>(tùy chọn)</span></summary>
+        <input type="text" id="voiceName" aria-label="Tên giọng mẫu" maxlength="64" autocomplete="off" placeholder="Giọng của tôi">
+      </details>
+    </div>
+    <div id="micError" role="alert" hidden></div>
+    <div class="row modalActions">
+      <button class="btn" id="alternate">Chọn tệp</button>
+      <button class="btn primary" id="take"><i data-i="mic"></i>Bắt đầu thu</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+    <div class="modalActions"><button class="btn close">Hủy</button><button class="btn primary" id="accept"></button></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
