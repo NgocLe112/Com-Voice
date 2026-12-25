@@ -20,6 +20,16 @@
 
 Khởi động lại ứng dụng AI và thử yêu cầu “Dùng giong_minh liệt kê các giọng đã lưu”.
 
+### Dùng giọng mặc định trong Claude và Codex
+
+Trên cùng máy Windows, các ứng dụng kết nối với cùng phòng thu sẽ dùng chung giọng đang chọn. Sau khi bấm **Dùng giọng này**, bạn có thể yêu cầu ngay trong phiên hiện tại.
+
+> Dùng giong_minh đọc đoạn sau bằng giọng mặc định hiện tại của tôi. Xuất MP3.
+
+Khi gọi `create_narration`, bỏ qua tham số `voice`. Công cụ lấy giọng đang chọn ở mỗi lần tạo. Nếu truyền tên hoặc mã cũ, công cụ sẽ dùng đúng giọng đó cho lần đọc này. Để kiểm tra riêng giọng mặc định, gọi `list_voices` với `{"active_only": true}`.
+
+Đổi mẫu giọng không cần cài lại MCPB. Mẫu giọng nằm trong thư mục `data/` trên máy và được loại khỏi Git. Trên máy khác, hãy thêm bản thu qua phòng thu của máy đó.
+
 ## Chạy bản web
 
 Từ thư mục dự án, chạy lệnh sau bằng Python rồi mở [bản web trên máy](http://127.0.0.1:8080/).
@@ -72,7 +82,7 @@ MCP nhận đường dẫn tuyệt đối đến tệp trên máy Windows đang 
 
 | Công cụ | Cách dùng |
 |---|---|
-| `list_voices` | Xem tên, mã, thời lượng và giọng mặc định. |
+| `list_voices` | Xem tên, mã và thời lượng. Đặt `active_only=true` để chỉ xem giọng mặc định. Danh sách rỗng nếu chưa có mẫu. |
 | `upload_voice` | Truyền `file_path`, `name`, `start_seconds` và `duration_seconds` từ 3 đến 30. Mặc định lấy tối đa 30 giây từ vị trí chỉ định. Đặt `activate=false` để giữ giọng mặc định hiện tại. |
 | `select_voice` | Chọn giọng mặc định theo tên hoặc mã. |
 | `create_narration` | Nhập `text`, có thể chọn `voice`, `output_format` là `wav` hoặc `mp3`, `speed` từ 0,75 đến 1,5 và `denoise`. Chọn giọng ở bước này chỉ áp dụng cho bản đọc đó. |

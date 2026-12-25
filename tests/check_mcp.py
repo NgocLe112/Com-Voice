@@ -44,6 +44,7 @@ async def test(directory):
 
         api = "http://127.0.0.1:18765/api/"
         assert not (await call("list_voices"))["voices"], "Use an empty test profile"
+        assert not (await call("list_voices",active_only=True))["voices"]
         await call("upload_voice",True,file_path="https://example.org/a.mp3")
         await call("create_narration",True,text="Chào bạn")
         await call("upload_voice",True,file_path=str(source),start_seconds=300)
@@ -55,7 +56,9 @@ async def test(directory):
         assert first["active"] and not second["active"] and not third["active"]
         await call("upload_voice",True,file_path=str(source),name="kỂ chuyện")
         assert len((await call("list_voices"))["voices"])==3
+        assert (await call("list_voices",active_only=True))["voices"] == [first]
         await call("select_voice",voice=second["id"])
+        assert (await call("list_voices",active_only=True))["voices"] == [dict(second,active=True)]
         active = requests.get(api+"studio",timeout=5).json()["voice"]
         assert active["id"]==second["id"]
         text="Chúc bạn có một ngày thật vui. Đây là bản đọc thử bằng giọng của mình."

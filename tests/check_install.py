@@ -28,7 +28,11 @@ async def check(label, file, cwd):
         assert (seconds["minimum"], seconds["maximum"], seconds["default"]) == (3, 30, 30)
         listing = await client.call_tool("list_voices",{})
         assert not listing.isError and isinstance(listing.structuredContent["voices"],list)
-        print(label, "OK - 7 tools, 3-30 s uploads, list_voices succeeded",flush=True)
+        active = await client.call_tool("list_voices",{"active_only":True})
+        expected = [voice for voice in listing.structuredContent["voices"] if voice["active"]]
+        assert not active.isError and active.structuredContent["voices"] == expected
+        assert len(expected) == int(bool(listing.structuredContent["voices"]))
+        print(label, "OK - 7 tools, 3-30 s uploads, active voice matches studio",flush=True)
 
 
 async def main():

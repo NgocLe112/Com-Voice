@@ -38,8 +38,11 @@ Wait = Annotated[int, Field(ge=0, le=35)]
 mcp = FastMCP(
     "giong_minh",
     instructions=(
-        "Vietnamese voice studio on this PC. Use list_voices to find saved voices and "
-        "upload_voice only for audio the user owns or has permission to use. "
+        "Vietnamese voice studio on this PC. For the user's own or default voice, "
+        "omit voice in create_narration so the current local selection is used. "
+        "Do not reuse an old name or ID unless explicitly requested. "
+        "Use list_voices(active_only=True) to check the selection, or list_voices() for all voices. "
+        "Use upload_voice only for audio the user owns or has permission to use. "
         "Use create_narration to synthesize, then get_narration with the same job_id "
         "until success. Return the local file path to the user. Do not resubmit a running job."
     ),
@@ -187,10 +190,10 @@ def wait_for(key, seconds):
 
 
 @mcp.tool(annotations=READ)
-def list_voices() -> dict[str, Any]:
-    """List saved Vietnamese voice sample names, IDs, durations and the active voice. No raw audio."""
+def list_voices(active_only: bool = False) -> dict[str, Any]:
+    """List saved voice metadata. Set active_only=true to return only the current default, or an empty list if unset. No audio."""
     ensure_studio()
-    return {"voices": [compact(v) for v in request("voices")["voices"]],
+    return {"voices": [compact(v) for v in request("voices")["voices"] if not active_only or v["active"]],
             "studio_url": f"http://127.0.0.1:{PORT}/"}
 
 
@@ -218,7 +221,7 @@ def create_narration(text: Annotated[str, Field(min_length=1, max_length=5000)],
                      output_format: Literal["wav","mp3"] = "wav",
                      speed: Annotated[float, Field(ge=.75,le=1.5)] = 1.0,
                      denoise: bool = True, wait_seconds: Wait = 20) -> dict[str, Any]:
-    """Read Vietnamese text in a saved voice. Use name/ID or omit voice for the active sample. Returns an absolute audio_path on success. When running, continue with get_narration(job_id) without resubmitting."""
+    """Read Vietnamese text. Omit voice for the current default, refreshed on every call. Pass a name or ID only for an explicit override. Returns audio_path on success. When running, continue with get_narration(job_id) without resubmitting."""
     ensure_studio()
     item = find_voice(voice)
     job = request("render", "POST", {"voice_id":item["id"], "voice":item["version"], "text":text,
