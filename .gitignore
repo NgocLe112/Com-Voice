@@ -16,6 +16,7 @@ __pycache__/
 *.lnk
 *.url
 *.wav
+!/giong-minh-web/dist/giong-ke-com.wav
 *.mp3
 *.m4a
 *.aac

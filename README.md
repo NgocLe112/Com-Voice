@@ -2,6 +2,18 @@
 
 **Giọng Mình** chuyển văn bản tiếng Việt thành MP3 hoặc WAV bằng giọng bạn thu trực tiếp hoặc tải lên. Chọn mẫu dài 3–30 giây. Chỉ dùng giọng của bạn hoặc giọng bạn được phép sử dụng.
 
+## Giọng kể COM
+
+[Tải mẫu Giọng kể COM](https://raw.githubusercontent.com/NgocLe112/Com-Voice/main/giong-minh-web/dist/giong-ke-com.wav) · WAV 30 giây · 48 kHz · 2,88 MB
+
+Chủ giọng đã đồng ý chia sẻ công khai mẫu này để mọi người tạo lời đọc tiếng Việt bằng Com Voice. Trên Windows hoặc web, chọn **Tải giọng lên**, mở tệp `giong-ke-com.wav` rồi chọn **Dùng giọng này**. Nếu đã có giọng khác, mở **Đổi mẫu** trước.
+
+Mẫu có sẵn trong [giong-minh-web/dist](./giong-minh-web/dist). Với Claude hoặc Codex đã kết nối MCP, bạn có thể yêu cầu như sau.
+
+> Dùng giong_minh kiểm tra danh sách giọng. Nếu chưa có “Giọng kể COM”, hãy thêm tệp giong-minh-web/dist/giong-ke-com.wav trong thư mục Com-Voice bằng đường dẫn tuyệt đối, đặt tên “Giọng kể COM”. Dùng giọng đó để đọc đoạn văn của tôi.
+
+Chỉ mẫu này được chia sẻ. Các bản thu riêng và lịch sử đọc của mỗi người vẫn nằm trong thư viện của họ.
+
 ## Chạy trên Windows
 
 1. Cài [uv](https://docs.astral.sh/uv/) hoặc Python 3.13 (64 bit). Tải mã nguồn về và giải nén. Nếu định cài tiện ích MCPB, đặt dự án tại `%USERPROFILE%\Desktop\App tạo voice từ giọng của tôi` để tệp `Mo Ung Dung.cmd` nằm ngay trong thư mục này.
